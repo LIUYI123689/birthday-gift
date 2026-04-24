@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>幺和豪</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- 封面 -->
+    <div id="cover" class="cover">
+        <div class="cover-content">
+            <h1>幺和豪</h1>
+            <h2>欢迎来到我们的世界～</h2>
+        </div>
+    </div>
+    
+    <div class="container" id="main-container">
+        <!-- 顶部导航 -->
+        <nav class="navbar">
+            <h1 class="logo">幺和豪</h1>
+            <ul class="nav-links">
+                <li><a href="#home" class="nav-link active">首页</a></li>
+                <li><a href="#diary" class="nav-link">日记</a></li>
+                <li><a href="#photos" class="nav-link">照片墙</a></li>
+                <li><a href="#anniversaries" class="nav-link">纪念日</a></li>
+                <li><a href="#wishlist" class="nav-link">愿望清单</a></li>
+                <li><a href="#timeline" class="nav-link">时间线</a></li>
+            </ul>
+        </nav>
+
+        <!-- 主内容区 -->
+        <main class="main-content">
+            <!-- 首页 -->
+            <section id="home" class="section active">
+                <div class="love-days">
+                    <h2>我们在一起</h2>
+                    <div class="days-counter">
+                        <span id="days">0</span> 天
+                        <span id="hours">0</span> 小时
+                        <span id="minutes">0</span> 分钟
+                    </div>
+                    <button id="set-anniversary" class="btn">设置在一起的日子</button>
+                </div>
+                
+                <div class="home-container">
+                    <div class="next-anniversary">
+                        <h2>最近的纪念日</h2>
+                        <div id="next-anniversary-content" class="anniversary-card">
+                            <p class="empty-state">还没有设置纪念日，快来添加吧～</p>
+                        </div>
+                    </div>
+                    
+                    <div class="latest-updates">
+                        <h2>最新动态</h2>
+                        <div id="latest-updates-content" class="updates-list">
+                            <p class="empty-state">还没有动态，快来记录吧～</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- AI聊天框 -->
+                <div class="ai-chat">
+                    <div class="ai-chat-header">
+                        <h2>爱情助手</h2>
+                        <button class="api-key-btn" onclick="configureAPIKey()" title="设置API密钥">⚙️</button>
+                    </div>
+                    <div class="chat-messages" id="chat-messages">
+                        <div class="message ai">
+                            <p>你好！我是你们的爱情助手，有什么可以帮到你们的吗？</p>
+                        </div>
+                        <div class="suggested-questions">
+                            <div class="suggested-question" onclick="askQuestion('谁是倪豪？')">谁是倪豪？</div>
+                            <div class="suggested-question" onclick="askQuestion('我们最喜欢玩什么？')">我们最喜欢玩什么？</div>
+                            <div class="suggested-question" onclick="askQuestion('我们在一起多久了？')">我们在一起多久了？</div>
+                            <div class="suggested-question" onclick="askQuestion('我们的日常是什么样的？')">我们的日常是什么样的？</div>
+                        </div>
+                    </div>
+                    <div class="chat-input">
+                        <input type="text" id="chat-input" placeholder="输入你的问题...">
+                        <button id="send-message">发送</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 日记 -->
+            <section id="diary" class="section">
+                <div class="section-header">
+                    <h2>恋爱日记</h2>
+                    <button id="add-diary" class="btn">添加日记</button>
+                </div>
+                <div id="diary-list" class="diary-list">
+                    <p class="empty-state">还没有日记，快来记录你们的美好时光吧～</p>
+                </div>
+            </section>
+
+            <!-- 照片墙 -->
+            <section id="photos" class="section">
+                <div class="section-header">
+                    <h2>照片墙</h2>
+                    <div class="button-group">
+                        <button id="upload-photo" class="btn">上传照片</button>
+                        <button id="toggle-heart" class="btn btn-secondary">一键爱你</button>
+                    </div>
+                </div>
+                <div id="photo-grid" class="photo-grid">
+                    <p class="empty-state">还没有照片，快来上传你们的甜蜜瞬间吧～</p>
+                </div>
+            </section>
+
+            <!-- 纪念日 -->
+            <section id="anniversaries" class="section">
+                <div class="section-header">
+                    <h2>纪念日</h2>
+                    <button id="add-anniversary" class="btn">添加纪念日</button>
+                </div>
+                <div id="anniversary-list" class="anniversary-list">
+                    <p class="empty-state">还没有设置纪念日，快来添加重要的日子吧～</p>
+                </div>
+            </section>
+
+            <!-- 愿望清单 -->
+            <section id="wishlist" class="section">
+                <div class="section-header">
+                    <h2>愿望清单</h2>
+                    <button id="add-wish" class="btn">添加愿望</button>
+                </div>
+                <div id="wish-list" class="wish-list">
+                    <p class="empty-state">还没有愿望，快来添加你们的共同目标吧～</p>
+                </div>
+            </section>
+
+            <!-- 时间线 -->
+            <section id="timeline" class="section">
+                <div class="section-header">
+                    <h2>回忆时间线</h2>
+                </div>
+                <div id="timeline-content" class="timeline">
+                    <p class="empty-state">还没有记录，快来创建第一个回忆吧～</p>
+                </div>
+            </section>
+        </main>
+
+        <!-- 模态框 -->
+        <div id="modal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <div id="modal-body">
+                    <!-- 动态内容 -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
