@@ -2,12 +2,16 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>幺和豪</title>
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="map_styles.css">
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.5.0/echarts.min.js"></script>
 </head>
+
 <body>
+    
     <!-- 封面 -->
     <div id="cover" class="cover">
         <div class="cover-content">
@@ -19,18 +23,26 @@
     <div class="container" id="main-container">
         <!-- 顶部导航 -->
         <nav class="navbar">
-            <h1 class="logo">幺和豪</h1>
-            <ul class="nav-links">
+            <div class="navbar-top">
+                <h1 class="logo">幺和豪</h1>
+                <button class="hamburger" id="hamburger" aria-label="菜单">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            <ul class="nav-links" id="nav-links">
                 <li><a href="#home" class="nav-link active">首页</a></li>
                 <li><a href="#diary" class="nav-link">日记</a></li>
                 <li><a href="#photos" class="nav-link">照片墙</a></li>
                 <li><a href="#anniversaries" class="nav-link">纪念日</a></li>
                 <li><a href="#wishlist" class="nav-link">愿望清单</a></li>
-                <li><a href="#timeline" class="nav-link">时间线</a></li>
+                <li><a href="#timeline" class="nav-link">探险足迹</a></li>
             </ul>
         </nav>
 
         <!-- 主内容区 -->
+
         <main class="main-content">
             <!-- 首页 -->
             <section id="home" class="section active">
@@ -101,7 +113,7 @@
                     <h2>照片墙</h2>
                     <div class="button-group">
                         <button id="upload-photo" class="btn">上传照片</button>
-                        <button id="toggle-heart" class="btn btn-secondary">一键爱你</button>
+                        <button id="toggle-heart" class="btn btn-sparkle">✨ 一键变身 ✨</button>
                     </div>
                 </div>
                 <div id="photo-grid" class="photo-grid">
@@ -131,13 +143,26 @@
                 </div>
             </section>
 
-            <!-- 时间线 -->
+            <!-- 探险足迹 -->
             <section id="timeline" class="section">
                 <div class="section-header">
-                    <h2>回忆时间线</h2>
+                    <h2>探险足迹</h2>
+                    <button id="add-location" class="btn">添加地点</button>
                 </div>
-                <div id="timeline-content" class="timeline">
-                    <p class="empty-state">还没有记录，快来创建第一个回忆吧～</p>
+                <div id="timeline-content" class="exploration-map">
+                    <div class="empty-state-container" id="empty-state-container">
+                        <p class="empty-state">还没有探险足迹，快来添加你们去过的地方吧～</p>
+                    </div>
+                    
+                    <!-- 地图区域 -->
+                    <div class="map-wrapper" id="map-wrapper" style="display: none;">
+                        <div class="map-container" id="map-container">
+                            <div id="china-map" style="width: 100%; height: 600px;"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- 地点列表 -->
+                    <div class="location-list" id="location-list-container"></div>
                 </div>
             </section>
         </main>

@@ -1,0 +1,235 @@
+/* ========================================
+   Exploration Map - 探险足迹 (ECharts Dark Theme)
+   ======================================== */
+.exploration-map {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xl);
+}
+
+.map-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+}
+
+.map-container {
+    position: relative;
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    background: #1a1e2e;
+    border-radius: var(--radius-xl);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3), 0 0 60px rgba(59, 130, 246, 0.08);
+    overflow: hidden;
+    border: 1px solid rgba(59, 130, 246, 0.15);
+}
+
+#china-map {
+    width: 100%;
+    height: 600px;
+}
+
+.location-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: var(--spacing-md);
+}
+
+.location-card {
+    background: var(--card-bg);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-md);
+    box-shadow: var(--shadow-sm);
+    transition: all var(--transition-normal);
+}
+
+.location-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+}
+
+.location-card h4 {
+    color: var(--primary);
+    margin-bottom: var(--spacing-xs);
+    font-family: var(--font-display);
+}
+
+.location-card p {
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+    margin-bottom: var(--spacing-xs);
+}
+
+.location-card .location-date {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    opacity: 0.8;
+    margin-bottom: var(--spacing-md);
+}
+
+.location-card-actions {
+    display: flex;
+    gap: var(--spacing-sm);
+    margin-top: var(--spacing-md);
+}
+
+.location-card-actions .btn {
+    font-size: 0.8125rem;
+    padding: var(--spacing-xs) var(--spacing-md);
+}
+
+/* Sparkle button - 一键变身 */
+.btn-sparkle {
+    position: relative;
+    background: linear-gradient(135deg, #b07d68, #d4a574, #e8c49a, #d4a574, #b07d68);
+    background-size: 300% 300%;
+    color: white;
+    border: none;
+    overflow: hidden;
+    animation: shimmer 3s ease-in-out infinite;
+}
+
+.btn-sparkle::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: conic-gradient(
+        from 0deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.3) 10%,
+        transparent 20%
+    );
+    animation: sparkle-rotate 4s linear infinite;
+}
+
+.btn-sparkle::after {
+    content: '✨';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 0;
+    pointer-events: none;
+}
+
+.btn-sparkle:hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 4px 20px rgba(176, 125, 104, 0.4), 0 0 30px rgba(232, 196, 154, 0.2);
+}
+
+@keyframes shimmer {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes sparkle-rotate {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* ========================================
+   Map Responsive Design
+   ======================================== */
+@media (max-width: 1024px) {
+    #china-map {
+        height: 500px;
+    }
+
+    .location-list {
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    #china-map {
+        height: 420px;
+    }
+
+    .map-container {
+        border-radius: var(--radius-lg);
+    }
+
+    .location-list {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: var(--spacing-sm);
+    }
+
+    .location-card {
+        padding: var(--spacing-sm) var(--spacing-md);
+    }
+
+    .location-card h4 {
+        font-size: 0.9375rem;
+    }
+
+    .location-card p {
+        font-size: 0.8125rem;
+    }
+
+    .location-card-actions .btn {
+        font-size: 0.75rem;
+        padding: 2px var(--spacing-sm);
+    }
+}
+
+@media (max-width: 480px) {
+    #china-map {
+        height: 320px;
+    }
+
+    .map-container {
+        border-radius: var(--radius-md);
+        box-shadow: 0 2px 16px rgba(0, 0, 0, 0.2);
+    }
+
+    .location-list {
+        grid-template-columns: 1fr;
+    }
+
+    .location-card {
+        padding: var(--spacing-sm);
+    }
+
+    .location-card h4 {
+        font-size: 0.875rem;
+    }
+
+    .location-card p {
+        font-size: 0.75rem;
+    }
+
+    .location-card .location-date {
+        font-size: 0.6875rem;
+    }
+
+    .location-card-actions {
+        gap: var(--spacing-xs);
+    }
+
+    .location-card-actions .btn {
+        font-size: 0.6875rem;
+        padding: 2px 6px;
+        min-height: 32px;
+    }
+
+    .btn-sparkle {
+        font-size: 0.75rem;
+        padding: var(--spacing-xs) var(--spacing-sm);
+    }
+
+    .empty-state-container .empty-state {
+        padding: var(--spacing-xl) var(--spacing-md);
+        font-size: 0.875rem;
+    }
+}
+
+@media (max-width: 360px) {
+    #china-map {
+        height: 260px;
+    }
+}

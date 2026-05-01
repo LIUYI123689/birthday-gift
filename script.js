@@ -47,9 +47,16 @@ const KNOWLEDGE_BASE = `
 
 ---
 
+
 ### 8️⃣ 我们第一次亲吻什么时候？
 **回答：**  
 是在在一起一个月的时候 💋🥰
+
+---
+
+### 8️⃣ 我们是什么星座？
+**回答：**  
+刘一是摩羯座，倪豪是金牛座，我们的匹配度高达100% ❤️
 `;
 
 // 默认API密钥
@@ -83,7 +90,85 @@ let data = {
     diaries: [],
     photos: [],
     anniversaries: [],
-    wishes: []
+    wishes: [],
+    locations: []
+};
+
+// 中国地图省份数据 (完整的中国地图轮廓)
+const chinaMapData = {
+    // 完整的中国地图轮廓背景
+    chinaOutline: 'M 60 80 L 220 60 L 260 100 L 280 160 L 260 220 L 220 260 L 140 240 L 100 180 L 80 120 L 60 80 M 120 280 L 200 260 L 240 320 L 220 400 L 140 380 L 100 320 L 120 280 M 220 200 L 280 180 L 320 240 L 300 300 L 240 320 L 200 260 L 220 200 M 280 160 L 350 140 L 380 180 L 360 240 L 320 260 L 280 220 L 280 160 M 380 60 L 580 50 L 620 90 L 600 140 L 520 160 L 460 140 L 400 100 L 380 60 M 680 40 L 780 50 L 800 100 L 760 150 L 700 140 L 670 90 L 680 40 M 700 140 L 760 150 L 750 200 L 700 190 L 680 160 L 700 140 M 670 180 L 720 190 L 710 240 L 660 230 L 650 200 L 670 180 M 560 175 L 650 170 L 660 240 L 580 250 L 560 210 L 560 175 M 500 195 L 560 190 L 560 260 L 500 270 L 500 195 M 460 230 L 520 225 L 520 300 L 460 310 L 460 230 M 620 235 L 720 230 L 720 290 L 640 300 L 620 260 L 620 235 M 540 270 L 620 265 L 620 330 L 540 340 L 540 270 M 640 295 L 720 290 L 720 340 L 660 350 L 640 320 L 640 295 M 600 335 L 660 330 L 660 390 L 600 400 L 600 335 M 660 355 L 720 350 L 720 410 L 660 420 L 660 355 M 520 335 L 600 330 L 600 390 L 520 400 L 520 335 M 520 395 L 600 390 L 600 450 L 520 460 L 520 395 M 600 395 L 660 390 L 660 450 L 600 460 L 600 395 M 660 415 L 720 410 L 720 480 L 660 490 L 660 415 M 380 295 L 480 290 L 480 370 L 380 380 L 380 295 M 480 355 L 520 350 L 520 390 L 480 400 L 480 355 M 480 395 L 520 390 L 520 450 L 480 460 L 480 395 M 400 375 L 500 370 L 500 450 L 400 460 L 400 375 M 620 455 L 700 450 L 700 530 L 620 540 L 620 455 M 540 455 L 620 450 L 620 530 L 540 540 L 540 455 M 660 555 L 700 550 L 700 610 L 660 620 L 660 555',
+    
+    provinces: [
+        { name: '新疆', path: 'M 80 80 L 220 60 L 260 100 L 280 160 L 260 220 L 220 260 L 140 240 L 100 180 L 80 120 Z', center: { x: 170, y: 170 } },
+        { name: '西藏', path: 'M 120 280 L 200 260 L 240 320 L 220 400 L 140 380 L 100 320 Z', center: { x: 170, y: 330 } },
+        { name: '青海', path: 'M 220 200 L 280 180 L 320 240 L 300 300 L 240 320 L 200 260 Z', center: { x: 260, y: 250 } },
+        { name: '甘肃', path: 'M 280 160 L 350 140 L 380 180 L 360 240 L 320 260 L 280 220 Z', center: { x: 320, y: 200 } },
+        { name: '内蒙古', path: 'M 380 60 L 580 50 L 620 90 L 600 140 L 520 160 L 460 140 L 400 100 Z', center: { x: 490, y: 105 } },
+        { name: '黑龙江', path: 'M 680 40 L 780 50 L 800 100 L 760 150 L 700 140 L 670 90 Z', center: { x: 730, y: 95 } },
+        { name: '吉林', path: 'M 700 140 L 760 150 L 750 200 L 700 190 L 680 160 Z', center: { x: 725, y: 170 } },
+        { name: '辽宁', path: 'M 670 180 L 720 190 L 710 240 L 660 230 L 650 200 Z', center: { x: 690, y: 210 } },
+        { name: '北京', path: 'M 600 180 L 630 175 L 635 205 L 605 210 Z', center: { x: 617, y: 193 } },
+        { name: '天津', path: 'M 630 200 L 650 195 L 655 220 L 635 225 Z', center: { x: 642, y: 210 } },
+        { name: '河北', path: 'M 560 175 L 650 170 L 660 240 L 580 250 L 560 210 Z', center: { x: 610, y: 205 } },
+        { name: '山西', path: 'M 500 195 L 560 190 L 560 260 L 500 270 Z', center: { x: 530, y: 230 } },
+        { name: '陕西', path: 'M 460 230 L 520 225 L 520 300 L 460 310 Z', center: { x: 490, y: 268 } },
+        { name: '宁夏', path: 'M 420 205 L 460 200 L 460 245 L 420 250 Z', center: { x: 440, y: 228 } },
+        { name: '山东', path: 'M 620 235 L 720 230 L 720 290 L 640 300 L 620 260 Z', center: { x: 670, y: 265 } },
+        { name: '河南', path: 'M 540 270 L 620 265 L 620 330 L 540 340 Z', center: { x: 580, y: 308 } },
+        { name: '江苏', path: 'M 640 295 L 720 290 L 720 340 L 660 350 L 640 320 Z', center: { x: 680, y: 320 } },
+        { name: '上海', path: 'M 720 325 L 740 320 L 740 345 L 720 350 Z', center: { x: 730, y: 338 } },
+        { name: '安徽', path: 'M 600 335 L 660 330 L 660 390 L 600 400 Z', center: { x: 630, y: 365 } },
+        { name: '浙江', path: 'M 660 355 L 720 350 L 720 410 L 660 420 Z', center: { x: 690, y: 385 } },
+        { name: '湖北', path: 'M 520 335 L 600 330 L 600 390 L 520 400 Z', center: { x: 560, y: 365 } },
+        { name: '湖南', path: 'M 520 395 L 600 390 L 600 450 L 520 460 Z', center: { x: 560, y: 425 } },
+        { name: '江西', path: 'M 600 395 L 660 390 L 660 450 L 600 460 Z', center: { x: 630, y: 425 } },
+        { name: '福建', path: 'M 660 415 L 720 410 L 720 480 L 660 490 Z', center: { x: 690, y: 450 } },
+        { name: '台湾', path: 'M 740 445 L 780 440 L 780 500 L 740 510 Z', center: { x: 760, y: 475 } },
+        { name: '四川', path: 'M 380 295 L 480 290 L 480 370 L 380 380 Z', center: { x: 430, y: 335 } },
+        { name: '重庆', path: 'M 480 355 L 520 350 L 520 390 L 480 400 Z', center: { x: 500, y: 375 } },
+        { name: '贵州', path: 'M 480 395 L 520 390 L 520 450 L 480 460 Z', center: { x: 500, y: 425 } },
+        { name: '云南', path: 'M 400 375 L 500 370 L 500 450 L 400 460 Z', center: { x: 450, y: 415 } },
+        { name: '广东', path: 'M 620 455 L 700 450 L 700 530 L 620 540 Z', center: { x: 660, y: 495 } },
+        { name: '广西', path: 'M 540 455 L 620 450 L 620 530 L 540 540 Z', center: { x: 580, y: 495 } },
+        { name: '海南', path: 'M 660 555 L 700 550 L 700 610 L 660 620 Z', center: { x: 680, y: 585 } },
+        { name: '香港', path: 'M 680 535 L 700 530 L 700 555 L 680 560 Z', center: { x: 690, y: 548 } },
+        { name: '澳门', path: 'M 660 535 L 680 530 L 680 555 L 660 560 Z', center: { x: 670, y: 548 } }
+    ],
+    cityToProvince: {
+        '北京': '北京', '天津': '天津',
+        '石家庄': '河北', '唐山': '河北', '秦皇岛': '河北', '邯郸': '河北', '保定': '河北', '张家口': '河北', '承德': '河北', '廊坊': '河北', '沧州': '河北', '衡水': '河北', '邢台': '河北',
+        '太原': '山西', '大同': '山西', '运城': '山西', '临汾': '山西', '晋中': '山西', '长治': '山西', '晋城': '山西', '忻州': '山西', '朔州': '山西', '阳泉': '山西', '吕梁': '山西',
+        '呼和浩特': '内蒙古', '包头': '内蒙古', '鄂尔多斯': '内蒙古', '赤峰': '内蒙古', '呼伦贝尔': '内蒙古', '通辽': '内蒙古', '乌兰察布': '内蒙古', '巴彦淖尔': '内蒙古', '锡林郭勒': '内蒙古', '乌海': '内蒙古', '阿拉善': '内蒙古', '兴安盟': '内蒙古',
+        '沈阳': '辽宁', '大连': '辽宁', '鞍山': '辽宁', '抚顺': '辽宁', '锦州': '辽宁', '营口': '辽宁', '丹东': '辽宁', '葫芦岛': '辽宁', '盘锦': '辽宁', '铁岭': '辽宁', '朝阳': '辽宁', '辽阳': '辽宁', '阜新': '辽宁', '本溪': '辽宁',
+        '长春': '吉林', '吉林': '吉林', '延边': '吉林', '四平': '吉林', '通化': '吉林', '白城': '吉林', '松原': '吉林', '白山': '吉林', '辽源': '吉林',
+        '哈尔滨': '黑龙江', '齐齐哈尔': '黑龙江', '牡丹江': '黑龙江', '大庆': '黑龙江', '佳木斯': '黑龙江', '鸡西': '黑龙江', '绥化': '黑龙江', '鹤岗': '黑龙江', '双鸭山': '黑龙江', '伊春': '黑龙江', '黑河': '黑龙江', '七台河': '黑龙江', '大兴安岭': '黑龙江',
+        '上海': '上海',
+        '南京': '江苏', '苏州': '江苏', '无锡': '江苏', '常州': '江苏', '徐州': '江苏', '南通': '江苏', '扬州': '江苏', '盐城': '江苏', '镇江': '江苏', '泰州': '江苏', '淮安': '江苏', '连云港': '江苏', '宿迁': '江苏',
+        '杭州': '浙江', '宁波': '浙江', '温州': '浙江', '嘉兴': '浙江', '湖州': '浙江', '绍兴': '浙江', '金华': '浙江', '台州': '浙江', '舟山': '浙江', '衢州': '浙江', '丽水': '浙江',
+        '合肥': '安徽', '芜湖': '安徽', '蚌埠': '安徽', '淮南': '安徽', '马鞍山': '安徽', '安庆': '安徽', '黄山': '安徽', '阜阳': '安徽', '宿州': '安徽', '滁州': '安徽', '六安': '安徽', '宣城': '安徽', '池州': '安徽', '铜陵': '安徽', '亳州': '安徽',
+        '福州': '福建', '厦门': '福建', '泉州': '福建', '漳州': '福建', '莆田': '福建', '龙岩': '福建', '三明': '福建', '南平': '福建', '宁德': '福建',
+        '南昌': '江西', '九江': '江西', '赣州': '江西', '吉安': '江西', '上饶': '江西', '抚州': '江西', '宜春': '江西', '景德镇': '江西', '萍乡': '江西', '新余': '江西', '鹰潭': '江西',
+        '济南': '山东', '青岛': '山东', '烟台': '山东', '威海': '山东', '潍坊': '山东', '临沂': '山东', '济宁': '山东', '淄博': '山东', '泰安': '山东', '日照': '山东', '德州': '山东', '聊城': '山东', '滨州': '山东', '菏泽': '山东', '枣庄': '山东', '东营': '山东',
+        '郑州': '河南', '洛阳': '河南', '开封': '河南', '南阳': '河南', '信阳': '河南', '安阳': '河南', '新乡': '河南', '许昌': '河南', '焦作': '河南', '驻马店': '河南', '周口': '河南', '商丘': '河南', '平顶山': '河南', '漯河': '河南', '三门峡': '河南', '濮阳': '河南', '鹤壁': '河南',
+        '武汉': '湖北', '宜昌': '湖北', '襄阳': '湖北', '荆州': '湖北', '十堰': '湖北', '黄冈': '湖北', '孝感': '湖北', '荆门': '湖北', '咸宁': '湖北', '恩施': '湖北', '鄂州': '湖北', '黄石': '湖北', '随州': '湖北',
+        '长沙': '湖南', '株洲': '湖南', '湘潭': '湖南', '衡阳': '湖南', '岳阳': '湖南', '常德': '湖南', '郴州': '湖南', '邵阳': '湖南', '益阳': '湖南', '永州': '湖南', '怀化': '湖南', '娄底': '湖南', '张家界': '湖南', '湘西': '湖南',
+        '广州': '广东', '深圳': '广东', '东莞': '广东', '佛山': '广东', '珠海': '广东', '中山': '广东', '惠州': '广东', '汕头': '广东', '江门': '广东', '湛江': '广东', '茂名': '广东', '肇庆': '广东', '揭阳': '广东', '梅州': '广东', '清远': '广东', '韶关': '广东', '潮州': '广东', '河源': '广东', '阳江': '广东', '汕尾': '广东', '云浮': '广东',
+        '南宁': '广西', '桂林': '广西', '柳州': '广西', '北海': '广西', '梧州': '广西', '玉林': '广西', '百色': '广西', '钦州': '广西', '河池': '广西', '防城港': '广西', '贵港': '广西', '贺州': '广西', '来宾': '广西', '崇左': '广西',
+        '海口': '海南', '三亚': '海南', '儋州': '海南', '三沙': '海南',
+        '重庆': '重庆',
+        '成都': '四川', '绵阳': '四川', '德阳': '四川', '宜宾': '四川', '乐山': '四川', '南充': '四川', '泸州': '四川', '达州': '四川', '自贡': '四川', '内江': '四川', '遂宁': '四川', '广安': '四川', '眉山': '四川', '资阳': '四川', '雅安': '四川', '广元': '四川', '攀枝花': '四川', '凉山': '四川', '甘孜': '四川', '阿坝': '四川', '巴中': '四川',
+        '贵阳': '贵州', '遵义': '贵州', '六盘水': '贵州', '安顺': '贵州', '毕节': '贵州', '铜仁': '贵州', '黔东南': '贵州', '黔南': '贵州', '黔西南': '贵州',
+        '昆明': '云南', '丽江': '云南', '大理': '云南', '曲靖': '云南', '玉溪': '云南', '红河': '云南', '楚雄': '云南', '文山': '云南', '普洱': '云南', '保山': '云南', '德宏': '云南', '西双版纳': '云南', '临沧': '云南', '昭通': '云南', '迪庆': '云南', '怒江': '云南',
+        '拉萨': '西藏', '日喀则': '西藏', '林芝': '西藏', '山南': '西藏', '昌都': '西藏', '那曲': '西藏', '阿里': '西藏',
+        '西安': '陕西', '咸阳': '陕西', '宝鸡': '陕西', '渭南': '陕西', '汉中': '陕西', '延安': '陕西', '榆林': '陕西', '安康': '陕西', '商洛': '陕西', '铜川': '陕西',
+        '兰州': '甘肃', '天水': '甘肃', '酒泉': '甘肃', '嘉峪关': '甘肃', '张掖': '甘肃', '武威': '甘肃', '白银': '甘肃', '庆阳': '甘肃', '平凉': '甘肃', '定西': '甘肃', '陇南': '甘肃', '金昌': '甘肃', '临夏': '甘肃', '甘南': '甘肃',
+        '西宁': '青海', '海东': '青海', '海西': '青海', '海北': '青海', '海南州': '青海', '黄南': '青海', '果洛': '青海', '玉树': '青海',
+        '银川': '宁夏', '石嘴山': '宁夏', '吴忠': '宁夏', '固原': '宁夏', '中卫': '宁夏',
+        '乌鲁木齐': '新疆', '喀什': '新疆', '伊犁': '新疆', '阿克苏': '新疆', '哈密': '新疆', '吐鲁番': '新疆', '克拉玛依': '新疆', '昌吉': '新疆', '库尔勒': '新疆', '和田': '新疆', '塔城': '新疆', '阿勒泰': '新疆',
+        '香港': '香港', '澳门': '澳门', '台北': '台湾', '高雄': '台湾', '台中': '台湾', '台南': '台湾', '花莲': '台湾',
+        '首尔': '韩国', '东京': '日本', '大阪': '日本', '京都': '日本', '北海道': '日本', '冲绳': '日本', '名古屋': '日本', '福冈': '日本', '曼谷': '泰国', '清迈': '泰国', '新加坡': '新加坡', '吉隆坡': '马来西亚', '河内': '越南', '胡志明': '越南', '伦敦': '英国', '巴黎': '法国', '罗马': '意大利', '米兰': '意大利', '巴塞罗那': '西班牙', '马德里': '西班牙', '柏林': '德国', '慕尼黑': '德国', '法兰克福': '德国', '阿姆斯特丹': '荷兰', '维也纳': '奥地利', '布拉格': '捷克', '布达佩斯': '匈牙利', '苏黎世': '瑞士', '莫斯科': '俄罗斯', '圣彼得堡': '俄罗斯', '悉尼': '澳大利亚', '墨尔本': '澳大利亚', '奥克兰': '新西兰', '温哥华': '加拿大', '多伦多': '加拿大', '蒙特利尔': '加拿大', '纽约': '美国', '洛杉矶': '美国', '旧金山': '美国', '拉斯维加斯': '美国', '西雅图': '美国', '芝加哥': '美国', '华盛顿': '美国', '迪拜': '阿联酋', '伊斯坦布尔': '土耳其', '开罗': '埃及', '开普敦': '南非', '雅典': '希腊', '哥本哈根': '丹麦', '赫尔辛基': '芬兰', '奥斯陆': '挪威', '斯德哥尔摩': '瑞典', '加德满都': '尼泊尔'
+    }
 };
 
 // DOM元素
@@ -94,10 +179,12 @@ const modalBody = document.getElementById('modal-body');
 const closeBtn = document.querySelector('.close');
 
 // 初始化
-function init() {
+async function init() {
     loadData();
     setupNavigation();
     setupEventListeners();
+    setupCover();
+    setupExplorationMap();
     updateLoveDays();
     updateNextAnniversary();
     updateLatestUpdates();
@@ -105,9 +192,8 @@ function init() {
     renderPhotos();
     renderAnniversaries();
     renderWishes();
-    renderTimeline();
+    await renderTimeline();
     
-    // 每秒更新一次时间
     setInterval(() => {
         updateLoveDays();
         updateNextAnniversary();
@@ -118,7 +204,13 @@ function init() {
 function loadData() {
     const savedData = localStorage.getItem('coupleMemories');
     if (savedData) {
-        data = JSON.parse(savedData);
+        const loadedData = JSON.parse(savedData);
+        data.loveDate = loadedData.loveDate || data.loveDate;
+        data.diaries = loadedData.diaries || [];
+        data.photos = loadedData.photos || [];
+        data.anniversaries = loadedData.anniversaries || [];
+        data.wishes = loadedData.wishes || [];
+        data.locations = loadedData.locations || [];
     }
 }
 
@@ -141,18 +233,37 @@ function saveData() {
 
 // 设置导航
 function setupNavigation() {
+    const hamburger = document.getElementById('hamburger');
+    const navLinksContainer = document.getElementById('nav-links');
+
+    if (hamburger && navLinksContainer) {
+        hamburger.addEventListener('click', function() {
+            this.classList.toggle('active');
+            navLinksContainer.classList.toggle('open');
+        });
+    }
+
     navLinks.forEach(link => {
         link.addEventListener('click', function(e) {
             e.preventDefault();
             
-            // 移除所有活动状态
             navLinks.forEach(l => l.classList.remove('active'));
             sections.forEach(s => s.classList.remove('active'));
             
-            // 添加活动状态
             this.classList.add('active');
             const targetId = this.getAttribute('href').substring(1);
             document.getElementById(targetId).classList.add('active');
+
+            if (hamburger && navLinksContainer) {
+                hamburger.classList.remove('active');
+                navLinksContainer.classList.remove('open');
+            }
+
+            if (targetId === 'timeline' && window._echartsInstance) {
+                setTimeout(() => {
+                    window._echartsInstance.resize();
+                }, 100);
+            }
         });
     });
 }
@@ -1381,82 +1492,260 @@ function deleteWish(id) {
     }
 }
 
-// 渲染时间线
-function renderTimeline() {
-    const container = document.getElementById('timeline-content');
-    
-    // 合并所有事件并按时间排序
-    const events = [];
-    
-    data.diaries.forEach(diary => {
-        events.push({
-            type: 'diary',
-            id: diary.id,
-            title: diary.title,
-            date: diary.date,
-            content: diary.content
-        });
-    });
-    
-    data.photos.forEach(photo => {
-        events.push({
-            type: 'photo',
-            id: photo.id,
-            title: photo.caption || '照片',
-            date: photo.date,
-            url: photo.url
-        });
-    });
-    
-    data.anniversaries.forEach(anniversary => {
-        events.push({
-            type: 'anniversary',
-            id: anniversary.id,
-            title: anniversary.name,
-            date: anniversary.date,
-            description: anniversary.description
-        });
-    });
-    
-    data.wishes.forEach(wish => {
-        events.push({
-            type: 'wish',
-            id: wish.id,
-            title: wish.title,
-            date: wish.date,
-            status: wish.status
-        });
-    });
-    
-    // 按时间倒序排序
-    events.sort((a, b) => new Date(b.date) - new Date(a.date));
-    
-    if (events.length === 0) {
-        container.innerHTML = '<p class="empty-state">还没有记录，快来创建第一个回忆吧～</p>';
+// 渲染探险足迹地图
+async function renderTimeline() {
+    const mapWrapper = document.getElementById('map-wrapper');
+    const emptyStateContainer = document.getElementById('empty-state-container');
+    const locationListContainer = document.getElementById('location-list-container');
+    const chartDom = document.getElementById('china-map');
+
+    if (!mapWrapper || !chartDom) return;
+
+    if (data.locations.length === 0) {
+        emptyStateContainer.style.display = 'block';
+        mapWrapper.style.display = 'none';
+        locationListContainer.innerHTML = '';
         return;
     }
-    
-    let html = '';
-    events.forEach(event => {
-        html += `
-            <div class="timeline-item">
-                <div class="timeline-content" onclick='showTimelineItemDetails(${JSON.stringify(event).replace(/'/g, "&#39;")})'>
-                    <h4>${event.title}</h4>
-                    ${event.type === 'diary' ? `<p>${event.content}</p>` : ''}
-                    ${event.type === 'photo' ? `<img src="${event.url}" alt="${event.title}" style="width: 100%; height: 150px; object-fit: cover; border-radius: 5px; margin: 10px 0;">` : ''}
-                    ${event.type === 'anniversary' && event.description ? `<p>${event.description}</p>` : ''}
-                    ${event.type === 'wish' ? `<p>状态: ${event.status === 'completed' ? '已完成' : '未完成'}</p>` : ''}
-                    <p class="timeline-date">${event.date}</p>
-                    <div class="timeline-actions">
-                        <button class="btn" onclick='editTimelineItem(${JSON.stringify(event).replace(/'/g, "&#39;")})'>编辑</button>
-                        <button class="btn" onclick="deleteTimelineItem('${event.type}', '${event.id}')">删除</button>
-                    </div>
-                </div>
-            </div>
-        `;
+
+    emptyStateContainer.style.display = 'none';
+    mapWrapper.style.display = 'block';
+
+    if (!window._chinaGeo) {
+        try {
+            const res = await fetch('./china.json');
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            window._chinaGeo = await res.json();
+        } catch (e) {
+            console.error('地图数据加载失败:', e);
+            chartDom.innerHTML = '<p style="color:#e53e3e;text-align:center;padding:40px;">地图数据加载失败</p>';
+            return;
+        }
+    }
+
+    const geo = window._chinaGeo;
+
+    const validFeatures = geo.features.filter(f => f.properties.name && f.geometry);
+    const cleanGeo = { type: 'FeatureCollection', features: validFeatures };
+
+    if (window._echartsInstance) {
+        window._echartsInstance.dispose();
+        window._echartsInstance = null;
+    }
+
+    await new Promise(resolve => requestAnimationFrame(resolve));
+
+    window._echartsInstance = echarts.init(chartDom, null, { renderer: 'canvas' });
+    window.addEventListener('resize', () => {
+        if (window._echartsInstance) window._echartsInstance.resize();
     });
-    
-    container.innerHTML = html;
+
+    echarts.registerMap('china', cleanGeo);
+
+    const visitedProvinces = new Set();
+    data.locations.forEach(loc => {
+        const prov = chinaMapData.cityToProvince[loc.name];
+        if (prov) visitedProvinces.add(prov);
+    });
+
+    const regions = [];
+    validFeatures.forEach(f => {
+        const name = f.properties.name;
+        const isVisited = [...visitedProvinces].some(p => matchProvince(name, p));
+        regions.push({
+            name: name,
+            itemStyle: {
+                areaColor: isVisited ? '#3b82f6' : '#252a3a',
+                borderColor: isVisited ? '#60a5fa' : '#2a3040',
+                borderWidth: isVisited ? 1.5 : 0.8
+            },
+            emphasis: {
+                itemStyle: {
+                    areaColor: isVisited ? '#2563eb' : '#2a3040',
+                    borderColor: '#60a5fa',
+                    borderWidth: 1.5
+                }
+            }
+        });
+    });
+
+    const scatterData = [];
+    const effectScatterData = [];
+    const mapSeen = new Map();
+    data.locations.forEach((location, index) => {
+        mapSeen.set(location.name, { location, index });
+    });
+
+    // 按省份分组，计算每个省份的城市数量
+    const provinceCities = new Map();
+    for (const { location } of mapSeen.values()) {
+        const prov = chinaMapData.cityToProvince[location.name];
+        if (prov) {
+            if (!provinceCities.has(prov)) provinceCities.set(prov, []);
+            provinceCities.get(prov).push(location);
+        }
+    }
+
+    for (const { location, index } of mapSeen.values()) {
+        const prov = chinaMapData.cityToProvince[location.name];
+        if (!prov) continue;
+        const feature = validFeatures.find(f => matchProvince(f.properties.name, prov));
+        if (!feature) continue;
+        const centerCoord = feature.properties.center || feature.properties.centroid;
+        if (!centerCoord) continue;
+
+        // 计算偏移：同一省份多个城市时，径向散开
+        const citiesInProv = provinceCities.get(prov) || [];
+        let offsetLng = 0;
+        let offsetLat = 0;
+        if (citiesInProv.length > 1) {
+            const cityIdx = citiesInProv.findIndex(c => c.name === location.name);
+            const angle = (cityIdx / citiesInProv.length) * Math.PI * 2;
+            const radius = 1.2; // 偏移半径（度）
+            offsetLng = Math.cos(angle) * radius;
+            offsetLat = Math.sin(angle) * radius;
+        }
+
+        const item = {
+            name: location.name,
+            value: [centerCoord[0] + offsetLng, centerCoord[1] + offsetLat, index + 1],
+            date: location.date || '',
+            description: location.description || ''
+        };
+        scatterData.push(item);
+        effectScatterData.push({
+            ...item,
+            value: [...centerCoord, index + 1] // 光效保持在中心
+        });
+    }
+
+    const option = {
+        backgroundColor: '#1a1e2e',
+        tooltip: {
+            trigger: 'item',
+            backgroundColor: 'rgba(20, 24, 40, 0.9)',
+            borderColor: '#3b82f6',
+            borderWidth: 1,
+            padding: [12, 16],
+            textStyle: {
+                color: '#e2e8f0',
+                fontSize: 13
+            },
+            formatter: function(params) {
+                if (params.seriesType === 'effectScatter' || params.seriesType === 'scatter') {
+                    const d = params.data;
+                    let html = `<div style="font-weight:700;font-size:15px;color:#60a5fa;margin-bottom:6px;">📍 ${d.name}</div>`;
+                    if (d.date) html += `<div style="color:#f59e0b;margin-bottom:4px;">📅 ${d.date}</div>`;
+                    if (d.description) html += `<div style="color:#94a3b8;font-size:12px;">${d.description}</div>`;
+                    return html;
+                }
+                return params.name;
+            }
+        },
+        geo: {
+            map: 'china',
+            roam: true,
+            zoom: 1.2,
+            center: [104, 37.5],
+            scaleLimit: { min: 0.8, max: 5 },
+            label: {
+                show: false
+            },
+            emphasis: {
+                label: {
+                    show: true,
+                    color: '#e2e8f0',
+                    fontSize: 11
+                }
+            },
+            itemStyle: {
+                areaColor: '#252a3a',
+                borderColor: '#2a3040',
+                borderWidth: 0.8
+            },
+            regions: regions
+        },
+        series: [
+            {
+                name: '探险足迹',
+                type: 'scatter',
+                coordinateSystem: 'geo',
+                data: scatterData,
+                symbol: 'pin',
+                symbolSize: 40,
+                label: {
+                    show: true,
+                    formatter: '{b}',
+                    position: 'top',
+                    color: '#f59e0b',
+                    fontSize: 11,
+                    fontWeight: 700,
+                    textBorderColor: '#1a1e2e',
+                    textBorderWidth: 2
+                },
+                itemStyle: {
+                    color: '#ef4444',
+                    shadowBlur: 10,
+                    shadowColor: 'rgba(239, 68, 68, 0.5)'
+                },
+                zlevel: 2
+            },
+            {
+                name: '足迹光效',
+                type: 'effectScatter',
+                coordinateSystem: 'geo',
+                data: effectScatterData,
+                symbol: 'circle',
+                symbolSize: 8,
+                showEffectOn: 'render',
+                rippleEffect: {
+                    brushType: 'stroke',
+                    scale: 4,
+                    period: 4
+                },
+                label: {
+                    show: false
+                },
+                itemStyle: {
+                    color: '#fbbf24',
+                    shadowBlur: 15,
+                    shadowColor: 'rgba(251, 191, 36, 0.6)'
+                },
+                zlevel: 3
+            }
+        ]
+    };
+
+    window._echartsInstance.setOption(option, true);
+    window._echartsInstance.resize();
+
+    let listHtml = '';
+    const seen = new Map();
+    data.locations.forEach(location => {
+        seen.set(location.name, location);
+    });
+    for (const location of seen.values()) {
+        listHtml += `
+            <div class="location-card">
+                <h4>${location.name}</h4>
+                ${location.description ? `<p>${location.description}</p>` : ''}
+                <p class="location-date">${location.date}</p>
+                <div class="location-card-actions">
+                    <button class="btn" onclick="showAddLocationModal('${location.id}')">编辑</button>
+                    <button class="btn" onclick="deleteLocation('${location.id}')">删除</button>
+                </div>
+            </div>`;
+    }
+    locationListContainer.innerHTML = listHtml;
+}
+
+function matchProvince(geoName, shortName) {
+    if (geoName === shortName) return true;
+    if (geoName.startsWith(shortName)) return true;
+    if (shortName.length >= 2 && geoName.includes(shortName)) return true;
+    const geoShort = geoName.replace(/[市省自治区特别行政区壮族回族维吾尔族]/g, '');
+    if (geoShort === shortName) return true;
+    return false;
 }
 
 // 显示时间线项目详情
@@ -1524,5 +1813,173 @@ function deleteTimelineItem(type, id) {
     }
 }
 
+// 添加地点
+function showAddLocationModal(locationId) {
+    const location = locationId ? data.locations.find(l => l.id === locationId) : null;
+    const isEdit = !!location;
+    const currentCity = location ? location.name : '';
+    const currentProvince = location ? (chinaMapData.cityToProvince[location.name] || '') : '';
+    
+    modalBody.innerHTML = `
+        <h2>${isEdit ? '编辑地点' : '添加探险地点'}</h2>
+        <form id="locationForm">
+            <div class="form-group">
+                <label for="locationSearch">地点</label>
+                <div class="city-search-wrapper">
+                    <input type="text" id="locationSearch" placeholder="搜索城市名称..." value="${currentCity}" autocomplete="off" required>
+                    <input type="hidden" id="locationName" value="${currentCity}">
+                    <div class="city-search-results" id="citySearchResults"></div>
+                </div>
+                ${currentProvince ? `<div class="selected-city-info" id="selectedCityInfo">${currentCity} · ${currentProvince}</div>` : '<div class="selected-city-info" id="selectedCityInfo"></div>'}
+            </div>
+            <div class="form-group">
+                <label for="locationDate">日期</label>
+                <input type="date" id="locationDate" value="${location ? location.date : new Date().toISOString().split('T')[0]}" required>
+            </div>
+            <div class="form-group">
+                <label for="locationDescription">描述（可选）</label>
+                <textarea id="locationDescription" rows="3">${location ? location.description || '' : ''}</textarea>
+            </div>
+            <div class="modal-actions">
+                <button type="submit" class="btn">${isEdit ? '保存' : '添加'}</button>
+                <button type="button" class="btn btn-secondary" onclick="closeModal()">取消</button>
+            </div>
+        </form>
+    `;
+    
+    const searchInput = document.getElementById('locationSearch');
+    const hiddenInput = document.getElementById('locationName');
+    const resultsContainer = document.getElementById('citySearchResults');
+    const cityInfo = document.getElementById('selectedCityInfo');
+    const allCities = Object.keys(chinaMapData.cityToProvince);
+    
+    function filterCities(query) {
+        if (!query.trim()) {
+            resultsContainer.style.display = 'none';
+            return;
+        }
+        const q = query.trim().toLowerCase();
+        const matches = allCities.filter(city => {
+            const province = chinaMapData.cityToProvince[city];
+            return city.toLowerCase().includes(q) || province.toLowerCase().includes(q);
+        }).slice(0, 30);
+        
+        if (matches.length === 0) {
+            resultsContainer.innerHTML = '<div class="city-search-no-result">未找到匹配的城市</div>';
+            resultsContainer.style.display = 'block';
+            return;
+        }
+        
+        resultsContainer.innerHTML = matches.map(city => {
+            const province = chinaMapData.cityToProvince[city];
+            const highlighted = city.replace(new RegExp(`(${q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi'), '<mark>$1</mark>');
+            return `<div class="city-search-item" data-city="${city}">${highlighted} <span class="city-province">${province}</span></div>`;
+        }).join('');
+        resultsContainer.style.display = 'block';
+    }
+    
+    searchInput.addEventListener('input', function() {
+        filterCities(this.value);
+        if (this.value.trim() !== hiddenInput.value) {
+            hiddenInput.value = '';
+            cityInfo.textContent = '';
+        }
+    });
+    
+    searchInput.addEventListener('focus', function() {
+        if (this.value.trim()) {
+            filterCities(this.value);
+        }
+    });
+    
+    resultsContainer.addEventListener('click', function(e) {
+        const item = e.target.closest('.city-search-item');
+        if (item) {
+            const city = item.dataset.city;
+            const province = chinaMapData.cityToProvince[city];
+            searchInput.value = city;
+            hiddenInput.value = city;
+            cityInfo.textContent = `${city} · ${province}`;
+            resultsContainer.style.display = 'none';
+        }
+    });
+    
+    document.addEventListener('click', function closeSearchOnOutsideClick(e) {
+        if (!e.target.closest('.city-search-wrapper')) {
+            resultsContainer.style.display = 'none';
+        }
+        if (!document.querySelector('.modal.show')) {
+            document.removeEventListener('click', closeSearchOnOutsideClick);
+        }
+    });
+    
+    document.getElementById('locationForm').onsubmit = async function(e) {
+        e.preventDefault();
+        
+        const name = hiddenInput.value;
+        if (!name) {
+            showToast('请从列表中选择一个城市', 'error');
+            return;
+        }
+        const date = document.getElementById('locationDate').value;
+        const description = document.getElementById('locationDescription').value;
+        
+        if (isEdit) {
+            location.name = name;
+            location.date = date;
+            location.description = description;
+            showToast('地点更新成功！', 'success');
+        } else {
+            const existIdx = data.locations.findIndex(l => l.name === name);
+            if (existIdx !== -1) {
+                data.locations[existIdx] = {
+                    id: data.locations[existIdx].id,
+                    name,
+                    date,
+                    description
+                };
+                showToast('地点已更新！', 'success');
+            } else {
+                const newLocation = {
+                    id: Date.now().toString(),
+                    name,
+                    date,
+                    description
+                };
+                data.locations.push(newLocation);
+                showToast('地点添加成功！', 'success');
+            }
+        }
+        
+        saveData();
+        await renderTimeline();
+        closeModal();
+    };
+    
+    modal.classList.add('show');
+}
+
+// 删除地点
+async function deleteLocation(locationId) {
+    if (confirm('确定要删除这个地点吗？')) {
+        data.locations = data.locations.filter(l => l.id !== locationId);
+        saveData();
+        await renderTimeline();
+        showToast('地点删除成功！', 'success');
+    }
+}
+
+// 设置探险足迹的事件监听
+function setupExplorationMap() {
+    const addLocationBtn = document.getElementById('add-location');
+    if (addLocationBtn) {
+        addLocationBtn.onclick = function() {
+            showAddLocationModal();
+        };
+    }
+};
+
 // 初始化应用
-init();
+document.addEventListener('DOMContentLoaded', function() {
+    init();
+});

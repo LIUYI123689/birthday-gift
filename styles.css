@@ -144,6 +144,47 @@ body {
     border-bottom: 1px solid var(--border);
 }
 
+.navbar-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.hamburger {
+    display: none;
+    flex-direction: column;
+    justify-content: space-around;
+    width: 28px;
+    height: 22px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    z-index: 101;
+}
+
+.hamburger span {
+    display: block;
+    width: 28px;
+    height: 2.5px;
+    background-color: var(--text-primary);
+    border-radius: 2px;
+    transition: all 0.3s ease;
+    transform-origin: center;
+}
+
+.hamburger.active span:nth-child(1) {
+    transform: rotate(45deg) translate(6px, 6px);
+}
+
+.hamburger.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburger.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(6px, -6px);
+}
+
 .logo {
     font-family: var(--font-display);
     font-size: 1.75rem;
@@ -1424,6 +1465,96 @@ body {
 }
 
 /* ========================================
+   City Search Component
+   ======================================== */
+.city-search-wrapper {
+    position: relative;
+}
+
+.city-search-wrapper #locationSearch {
+    width: 100%;
+    padding: var(--spacing-md);
+    padding-right: 36px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    font-size: 0.9375rem;
+    font-family: var(--font-body);
+    transition: border-color var(--transition-fast);
+    background-color: var(--background);
+    color: var(--text-primary);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%237a6f66' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cline x1='21' y1='21' x2='16.65' y2='16.65'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+}
+
+.city-search-wrapper #locationSearch:focus {
+    outline: none;
+    border-color: var(--primary);
+    background-color: white;
+    box-shadow: 0 0 0 3px rgba(176, 125, 104, 0.1);
+}
+
+.city-search-results {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    max-height: 240px;
+    overflow-y: auto;
+    background-color: white;
+    border: 1px solid var(--border);
+    border-top: none;
+    border-radius: 0 0 var(--radius-md) var(--radius-md);
+    box-shadow: var(--shadow-md);
+    z-index: 1000;
+    margin-top: 2px;
+}
+
+.city-search-item {
+    padding: var(--spacing-sm) var(--spacing-md);
+    cursor: pointer;
+    transition: background-color var(--transition-fast);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.9375rem;
+}
+
+.city-search-item:hover {
+    background-color: var(--background);
+}
+
+.city-search-item mark {
+    background-color: rgba(176, 125, 104, 0.2);
+    color: var(--text-primary);
+    padding: 0 1px;
+    border-radius: 2px;
+}
+
+.city-province {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    opacity: 0.7;
+    flex-shrink: 0;
+    margin-left: var(--spacing-sm);
+}
+
+.city-search-no-result {
+    padding: var(--spacing-lg) var(--spacing-md);
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+}
+
+.selected-city-info {
+    margin-top: var(--spacing-xs);
+    font-size: 0.8125rem;
+    color: var(--primary);
+    font-weight: 500;
+}
+
+/* ========================================
    Toast Notifications
    ======================================== */
 .toast {
@@ -1523,29 +1654,103 @@ body {
 /* ========================================
    Responsive Design
    ======================================== */
+
+/* Large tablets and small desktops */
+@media (max-width: 1024px) {
+    .container {
+        padding: var(--spacing-lg) var(--spacing-md);
+    }
+
+    .home-container {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .photo-grid {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    }
+
+    .photo-heart {
+        max-width: 650px;
+    }
+
+    .heart-photo-item {
+        width: 85px;
+        height: 85px;
+    }
+
+    .ai-chat {
+        padding: var(--spacing-lg);
+    }
+
+    .chat-messages {
+        height: 240px;
+    }
+}
+
+/* Tablets and small screens */
 @media (max-width: 768px) {
     .container {
         padding: var(--spacing-md);
     }
 
+    .hamburger {
+        display: flex;
+    }
+
     .navbar {
         padding: var(--spacing-md);
+        margin-bottom: var(--spacing-lg);
     }
 
     .logo {
         font-size: 1.5rem;
-        text-align: center;
     }
 
     .nav-links {
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: var(--spacing-xs);
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        margin-top: var(--spacing-md);
+        gap: 0;
+        background-color: rgba(255, 255, 255, 0.98);
+        border-radius: var(--radius-md);
+        box-shadow: var(--shadow-md);
+        overflow: hidden;
+        max-height: 0;
+        transition: max-height 0.3s ease, opacity 0.3s ease;
+        opacity: 0;
+    }
+
+    .nav-links.open {
+        display: flex;
+        max-height: 500px;
+        opacity: 1;
+    }
+
+    .nav-links li {
+        width: 100%;
     }
 
     .nav-link {
-        padding: var(--spacing-xs) var(--spacing-sm);
-        font-size: 0.8125rem;
+        display: block;
+        padding: var(--spacing-md) var(--spacing-lg);
+        font-size: 0.9375rem;
+        text-align: center;
+        border-bottom: 1px solid var(--border);
+        border-radius: 0;
+    }
+
+    .nav-links li:last-child .nav-link {
+        border-bottom: none;
+    }
+
+    .nav-link::after {
+        display: none;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+        background-color: var(--background);
     }
 
     .home-container {
@@ -1586,6 +1791,10 @@ body {
         padding: var(--spacing-2xl) var(--spacing-lg);
     }
 
+    .love-days h2 {
+        font-size: 1.25rem;
+    }
+
     .days-counter {
         gap: var(--spacing-md);
     }
@@ -1597,6 +1806,9 @@ body {
     .modal-content {
         padding: var(--spacing-xl);
         margin: var(--spacing-md);
+        width: 95%;
+        max-height: 90vh;
+        overflow-y: auto;
     }
 
     .wish-item {
@@ -1607,5 +1819,511 @@ body {
         width: 100%;
         margin-left: 0;
         margin-top: var(--spacing-md);
+    }
+
+    .photo-heart {
+        max-width: 500px;
+    }
+
+    .heart-photo-item {
+        width: 75px;
+        height: 75px;
+    }
+
+    .heart-photo-item .photo-caption {
+        font-size: 0.625rem;
+        padding: var(--spacing-md) var(--spacing-sm) var(--spacing-sm);
+    }
+
+    .heart-photo-item .photo-actions .btn {
+        font-size: 0.625rem;
+        padding: 2px 6px;
+    }
+
+    .ai-chat {
+        padding: var(--spacing-md);
+    }
+
+    .ai-chat-header h2 {
+        font-size: 1.25rem;
+    }
+
+    .chat-messages {
+        height: 220px;
+    }
+
+    .chat-messages .suggested-questions {
+        gap: var(--spacing-xs);
+    }
+
+    .chat-messages .suggested-question {
+        font-size: 0.75rem;
+        padding: var(--spacing-xs) var(--spacing-sm);
+    }
+
+    .chat-input input {
+        font-size: 0.875rem;
+        padding: var(--spacing-sm) var(--spacing-md);
+    }
+
+    .chat-input button {
+        padding: var(--spacing-sm) var(--spacing-md);
+        font-size: 0.875rem;
+    }
+
+    .diary-card {
+        padding: var(--spacing-lg);
+    }
+
+    .diary-card h3 {
+        font-size: 1.2rem;
+    }
+
+    .anniversary-card,
+    .updates-list {
+        padding: var(--spacing-lg);
+    }
+
+    .empty-state {
+        padding: var(--spacing-2xl) var(--spacing-lg);
+        font-size: 0.9375rem;
+    }
+
+    .toast {
+        top: var(--spacing-md);
+        right: var(--spacing-md);
+        left: var(--spacing-md);
+        text-align: center;
+    }
+
+    .cover:hover {
+        transform: none;
+    }
+}
+
+/* Mobile phones */
+@media (max-width: 480px) {
+    :root {
+        --spacing-xl: 1.5rem;
+        --spacing-2xl: 2rem;
+        --spacing-3xl: 2.5rem;
+    }
+
+    body {
+        font-size: 14px;
+        line-height: 1.6;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .cover {
+        background-size: cover;
+    }
+
+    .cover-content h1 {
+        font-size: 2rem;
+    }
+
+    .cover-content h2 {
+        font-size: 1rem;
+    }
+
+    .container {
+        padding: var(--spacing-sm);
+    }
+
+    .navbar {
+        padding: var(--spacing-sm) var(--spacing-md);
+        margin-bottom: var(--spacing-md);
+    }
+
+    .logo {
+        font-size: 1.25rem;
+    }
+
+    .nav-links {
+        margin-top: var(--spacing-sm);
+    }
+
+    .nav-link {
+        padding: var(--spacing-sm) var(--spacing-md);
+        font-size: 0.875rem;
+    }
+
+    .section-header h2 {
+        font-size: 1.5rem;
+    }
+
+    .section-header .btn {
+        padding: var(--spacing-xs) var(--spacing-md);
+        font-size: 0.8125rem;
+    }
+
+    .button-group {
+        flex-wrap: wrap;
+        gap: var(--spacing-xs);
+    }
+
+    .love-days {
+        padding: var(--spacing-xl) var(--spacing-md);
+        border-radius: var(--radius-lg);
+    }
+
+    .love-days h2 {
+        font-size: 1.125rem;
+    }
+
+    .days-counter {
+        flex-direction: column;
+        align-items: center;
+        gap: var(--spacing-sm);
+    }
+
+    .days-counter span {
+        font-size: 2rem;
+    }
+
+    .home-container {
+        gap: var(--spacing-md);
+    }
+
+    .next-anniversary h2,
+    .latest-updates h2 {
+        font-size: 1.25rem;
+    }
+
+    .anniversary-card,
+    .updates-list {
+        padding: var(--spacing-md);
+    }
+
+    .photo-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--spacing-sm);
+    }
+
+    .photo-item {
+        border-radius: var(--radius-md);
+    }
+
+    .photo-caption {
+        padding: var(--spacing-md) var(--spacing-sm) var(--spacing-sm);
+        font-size: 0.75rem;
+        transform: translateY(0);
+    }
+
+    .photo-actions {
+        top: var(--spacing-sm);
+        right: var(--spacing-sm);
+        opacity: 1;
+    }
+
+    .photo-heart {
+        max-width: 100%;
+        aspect-ratio: auto;
+        min-height: 300px;
+    }
+
+    .heart-photo-item {
+        width: 60px;
+        height: 60px;
+    }
+
+    .heart-photo-item .photo-caption {
+        display: none;
+    }
+
+    .heart-photo-item .photo-actions {
+        top: 2px;
+        right: 2px;
+        opacity: 1;
+    }
+
+    .heart-photo-item .photo-actions .btn {
+        font-size: 0.5625rem;
+        padding: 1px 4px;
+    }
+
+    .diary-card {
+        padding: var(--spacing-md);
+    }
+
+    .diary-card h3 {
+        font-size: 1.1rem;
+    }
+
+    .diary-card p {
+        font-size: 0.875rem;
+    }
+
+    .diary-actions {
+        flex-wrap: wrap;
+    }
+
+    .wish-item {
+        padding: var(--spacing-md);
+    }
+
+    .wish-content h4 {
+        font-size: 1rem;
+    }
+
+    .anniversary-list .anniversary-card {
+        padding: var(--spacing-md);
+    }
+
+    .modal-content {
+        padding: var(--spacing-lg);
+        margin: var(--spacing-sm);
+        width: 96%;
+        border-radius: var(--radius-lg);
+        max-height: 85vh;
+    }
+
+    .modal-content h2 {
+        font-size: 1.25rem;
+        margin-bottom: var(--spacing-lg);
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+        padding: var(--spacing-sm) var(--spacing-md);
+        font-size: 0.875rem;
+    }
+
+    .form-group textarea {
+        min-height: 100px;
+    }
+
+    .form-actions {
+        flex-direction: column;
+        gap: var(--spacing-sm);
+    }
+
+    .form-actions .btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    .ai-chat {
+        padding: var(--spacing-sm);
+        border-radius: var(--radius-lg);
+    }
+
+    .ai-chat-header h2 {
+        font-size: 1.125rem;
+    }
+
+    .api-key-btn {
+        width: 30px;
+        height: 30px;
+        font-size: 0.875rem;
+    }
+
+    .chat-messages {
+        height: 180px;
+        padding: var(--spacing-sm);
+        border-radius: var(--radius-sm);
+    }
+
+    .message {
+        max-width: 90%;
+        font-size: 0.875rem;
+        padding: var(--spacing-xs) var(--spacing-sm);
+    }
+
+    .chat-messages .suggested-questions {
+        gap: 4px;
+    }
+
+    .chat-messages .suggested-question {
+        font-size: 0.6875rem;
+        padding: 3px 8px;
+    }
+
+    .chat-input {
+        flex-direction: row;
+        gap: var(--spacing-xs);
+    }
+
+    .chat-input input {
+        font-size: 0.8125rem;
+        padding: var(--spacing-sm) var(--spacing-md);
+    }
+
+    .chat-input button {
+        padding: var(--spacing-sm) var(--spacing-md);
+        font-size: 0.8125rem;
+        white-space: nowrap;
+    }
+
+    .empty-state {
+        padding: var(--spacing-xl) var(--spacing-md);
+        font-size: 0.875rem;
+    }
+
+    .close {
+        top: var(--spacing-md);
+        right: var(--spacing-md);
+        width: 28px;
+        height: 28px;
+        font-size: 1rem;
+    }
+
+    .btn {
+        min-height: 44px;
+        min-width: 44px;
+    }
+
+    .nav-link {
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .modal {
+        align-items: flex-end;
+    }
+
+    .modal-content {
+        padding: var(--spacing-lg);
+        margin: 0;
+        width: 100%;
+        max-width: 100%;
+        border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+        max-height: 90vh;
+        overflow-y: auto;
+    }
+}
+
+/* Very small phones */
+@media (max-width: 360px) {
+    .logo {
+        font-size: 1.1rem;
+    }
+
+    .nav-link {
+        padding: var(--spacing-xs) var(--spacing-sm);
+        font-size: 0.8125rem;
+    }
+
+    .section-header h2 {
+        font-size: 1.25rem;
+    }
+
+    .days-counter span {
+        font-size: 1.75rem;
+    }
+
+    .photo-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--spacing-xs);
+    }
+
+    .heart-photo-item {
+        width: 50px;
+        height: 50px;
+    }
+
+    .chat-messages {
+        height: 150px;
+    }
+
+    .chat-input input {
+        font-size: 0.75rem;
+    }
+
+    .cover-content h1 {
+        font-size: 1.75rem;
+    }
+
+    .cover-content h2 {
+        font-size: 0.875rem;
+    }
+}
+
+/* Landscape orientation on phones */
+@media (max-height: 500px) and (orientation: landscape) {
+    .cover-content h1 {
+        font-size: 1.5rem;
+    }
+
+    .cover-content h2 {
+        font-size: 0.875rem;
+    }
+
+    .love-days {
+        padding: var(--spacing-lg) var(--spacing-md);
+    }
+
+    .days-counter {
+        flex-direction: row;
+        gap: var(--spacing-sm);
+    }
+
+    .days-counter span {
+        font-size: 1.75rem;
+    }
+
+    #china-map {
+        height: 280px;
+    }
+
+    .chat-messages {
+        height: 120px;
+    }
+}
+
+/* Safe area for notched phones (iPhone X+) */
+@supports (padding: env(safe-area-inset-bottom)) {
+    .navbar {
+        padding-left: env(safe-area-inset-left, var(--spacing-xl));
+        padding-right: env(safe-area-inset-right, var(--spacing-xl));
+    }
+
+    .container {
+        padding-left: max(var(--spacing-lg), env(safe-area-inset-left, 0px));
+        padding-right: max(var(--spacing-lg), env(safe-area-inset-right, 0px));
+        padding-bottom: max(var(--spacing-xl), env(safe-area-inset-bottom, 0px));
+    }
+
+    .modal-content {
+        padding-bottom: max(var(--spacing-lg), env(safe-area-inset-bottom, 0px));
+    }
+
+    @media (max-width: 480px) {
+        .modal-content {
+            padding-bottom: max(var(--spacing-lg), env(safe-area-inset-bottom, 0px));
+            border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+        }
+    }
+}
+
+/* Touch-friendly select on mobile */
+@media (max-width: 768px) {
+    .form-group select {
+        font-size: 16px;
+        min-height: 44px;
+        -webkit-appearance: none;
+        appearance: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%237a6f66' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 12px center;
+        padding-right: 36px;
+    }
+
+    .city-search-wrapper #locationSearch {
+        font-size: 16px;
+        min-height: 44px;
+    }
+
+    .city-search-results {
+        max-height: 200px;
+    }
+
+    .city-search-item {
+        padding: var(--spacing-md);
+        min-height: 44px;
     }
 }
